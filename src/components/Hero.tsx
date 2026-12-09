@@ -18,7 +18,7 @@ export default function Hero() {
 
           <h1
             id="hero-heading"
-            className="mt-6 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[60px]"
+            className="mt-6 text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[48px] xl:text-[60px]"
           >
             Take your business <span className="text-primary">online</span>, the smart way.
           </h1>
