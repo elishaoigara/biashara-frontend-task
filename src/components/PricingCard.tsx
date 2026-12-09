@@ -36,7 +36,7 @@ export default function PricingCard({ plan, billing, className = '' }: Props) {
       {pricing.type === 'fixed' ? (
         <>
           <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-4xl font-extrabold leading-none tracking-tight sm:text-[40px]">
+            <span className="text-4xl font-extrabold leading-none tracking-tight sm:text-[40px] lg:text-[34px] xl:text-[40px]">
               {formatKES(isMonthly ? pricing.monthly : pricing.oneOff)}
             </span>
             <span className="text-base font-semibold text-muted">
@@ -51,7 +51,7 @@ export default function PricingCard({ plan, billing, className = '' }: Props) {
         </>
       ) : (
         <>
-          <p className="mt-6 text-4xl font-extrabold leading-none tracking-tight sm:text-[40px]">
+          <p className="mt-6 text-4xl font-extrabold leading-none tracking-tight sm:text-[40px] lg:text-[34px] xl:text-[40px]">
             {pricing.headline}
           </p>
           <p className="mt-2 text-sm text-muted">{pricing.note}</p>
