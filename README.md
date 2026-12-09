@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# Biashara Softwares: Hero and Pricing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend intern task: the hero and pricing sections of the Biashara Softwares website, built from the supplied designs at 390, 768 and 1280 px.
 
-Currently, two official plugins are available:
+**Live site:** https://biashara-frontend-task-omega.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+React, TypeScript, Tailwind CSS v4, Vite. Deployed on Vercel.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Production build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```powershell
+npm run build
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Structure
 
 ```
+src/
+  components/
+    Navbar.tsx         responsive navbar with accessible mobile menu
+    Hero.tsx           hero section with mascot and floating cards
+    Pricing.tsx        pricing section, owns the billing state
+    BillingToggle.tsx  One-off / Monthly toggle
+    PricingCard.tsx    single plan card
+    CheckIcon.tsx      shared check icon
+  data/plans.ts        typed plan data and price formatter
+```
+
+## Decisions
+
+- Design tokens (colours, radii, Inter font) are defined once in `src/index.css` under `@theme`.
+- Pricing cards render from the typed `plans` array, so adding a plan means adding an object.
+- The One-off / Monthly toggle switches the price shown on each card. The Custom plan has its own price type, so "Let's talk" does not change.
+- Below 1024 px the navbar collapses into a menu button with `aria-expanded` and `aria-controls`. The menu closes on Escape, on link click and when the viewport grows to desktop.
+- Mobile-first layout: pricing is 1 column on mobile, 2 on tablet (Custom full width) and 3 on desktop.
+- Accessibility: semantic landmarks, one `h1`, alt text on images, visible focus states, a skip link and real buttons.
+
+## With more time
+
+- Add tests for the toggle and the menu.
+- Compress the mascot image (about 500 KB) and serve modern formats.
+- Wire up real section anchors and routing for the other nav links.
