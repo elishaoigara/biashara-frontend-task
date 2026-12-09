@@ -13,6 +13,11 @@
   --radius-card: 18px;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
   background-color: #ffffff;
   font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
